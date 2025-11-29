@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CSS Pie Chart with Labels</title>
+<style>
+    body{
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: radial-gradient(circle at center, pink, lightblue);
+    }
+    .pie-chart {
+        position: relative;
+        width: 200px;
+        height: 200px;
+        border-radius: 50%;
+        background: conic-gradient(
+        #ff6b6b 0deg 120deg,       
+        #feca57 120deg 240deg,    
+        #1dd1a1 240deg 360deg      
+        );
+        animation: spin 5s linear infinite;
+    }
+    .pie-chart::after {
+        content: "Pie Chart";
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        background: linear-gradient(90deg, pink, pink);
+        background-clip: text;
+        color: transparent;
+        font-weight: bold;
+    }
+    .label {
+        position: absolute;
+        color: pink;
+        font-size: 14px;
+        font-weight: bold;
+        text-shadow: 1px 1px 2px rgba(0,0,0,0.4);
+    }
+    .label1 { top: 25%; left: 60%; }  
+    .label2 { top: 60%; left: 70%; }  
+    .label3 { top: 65%; left: 25%; }  
+    @keyframes spin {
+        0%   { transform: rotate(0deg) scale(1); }
+        50%  { transform: rotate(180deg) scale(1.05); }
+        100% { transform: rotate(360deg) scale(1); }
+    }
+    .pie-chart:hover {
+        transform: scale(1.1) rotate(10deg);
+        transition: transform 0.5s ease;
+    }
+</style>
+</head>
+<body>
+
+    <div class="pie-chart">
+
+</body>
+</html>
